@@ -1,0 +1,119 @@
+/* Complementos para reproducir el comportamiento sin Squarespace */
+.section-background img{width:100%;height:100%;object-fit:cover}
+.has-section-divider .section-border{clip-path:polygon(0 0,100% 0,100% calc(100% - 6vw),50% 100%,0 calc(100% - 6vw))!important}
+.has-section-divider{--divider-height:6vw}
+.header .auth,.cart-container{display:none!important}
+.header .unauth,.header .user-accounts-link{display:block!important}
+.header .header-background{opacity:1!important}
+.header-menu{display:none!important}
+.header-menu-open .header-menu{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.header-menu-open .header-menu-nav-folder{visibility:visible!important;opacity:1!important;transform:none!important}
+.header-menu-open{overflow:hidden}
+.header-menu-open .header-menu-nav-item{opacity:1!important;transform:none!important}
+.sin-contenido{min-height:65vh}
+body:not(.homepage) main{padding-top:var(--alto,120px)}
+#cuenta{border:none;padding:36px;max-width:min(380px,70vw);color:#222;background:white}
+#cuenta::backdrop{background:#0009}
+#cuenta button{background:black;color:white;padding:12px 24px;border:none;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){
+ .visible-local{animation:entrada .65s ease both}
+ @keyframes entrada{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+}
+.header .user-accounts-text-link{opacity:1!important;pointer-events:auto!important;cursor:pointer}
+@media(max-width:767px){
+ .homepage main h1{font-size:min(10vw,48px);line-height:1.28}
+ .homepage main .fe-block:has(h1){align-self:center}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ main .visible-local{animation:canaRise .32s cubic-bezier(.2,.75,.25,1) backwards}
+ #coleccion .serie article:nth-child(2){animation-delay:30ms}
+ #coleccion .serie article:nth-child(3){animation-delay:60ms}
+ #coleccion .serie article:nth-child(4){animation-delay:90ms}
+ main .section-background img{animation:canaFade .32s ease-out}
+ .header-menu-open .header-menu-nav-list,dialog[open]{animation:canaRise .28s ease-out}
+ .header-nav-item a{transition:color .2s,opacity .2s}
+ .header-nav-item a:hover{opacity:.72}
+ @keyframes canaRise{from{opacity:.55;translate:0 10px}to{opacity:1;translate:0 0}}
+ @keyframes canaFade{from{opacity:.45}to{opacity:1}}
+}
+#coleccion #duo figure img{aspect-ratio:1600/1068}
+@media(prefers-reduced-motion:reduce){#coleccion figure img{transition:none}}
+
+.header .header-nav-list{flex-wrap:nowrap!important;gap:1.1vw}
+.header .header-nav-list .header-nav-item{margin:0!important;white-space:nowrap;font-size:clamp(12px,1.08vw,17px)}
+@media(max-width:1050px){
+.header .header-display-desktop{display:none!important}
+.header .header-display-mobile{display:flex!important}
+.header .header-display-mobile .header-burger{display:flex!important}
+}
+@media(min-width:800px) and (max-width:1050px){
+
+.header .header-display-mobile .header-title-nav-wrapper{margin-left:-47px!important;margin-right:0!important}
+}
+/* Sin espera de inicialización de Squarespace */ 
+body[class] header,body[class] footer,body[class] section>.content-wrapper{animation:none!important}
+
+/* Animaciones al estilo de la web de Caña Manabita */
+@media(prefers-reduced-motion:no-preference){
+ main .visible-local{animation:canaAparecer .8s cubic-bezier(.16,1,.3,1) backwards}
+ #coleccion .serie article:nth-child(2){animation-delay:.1s}
+ #coleccion .serie article:nth-child(3){animation-delay:.2s}
+ #coleccion .serie article:nth-child(4){animation-delay:.3s}
+ #coleccion .serie > article{transition:translate .35s cubic-bezier(.16,1,.3,1)}
+ #coleccion .serie > article:hover{translate:0 -6px}
+ #edad1966,#edad1966::backdrop{transition:translate .45s ease,opacity .45s ease,display .45s allow-discrete,overlay .45s allow-discrete}
+ #edad1966:not([open]){translate:-100% 0;opacity:0;pointer-events:none}
+ #edad1966:not([open])::backdrop{opacity:0}
+ @keyframes canaAparecer{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+}
+/* Si Esc cierra el panel antes de confirmar la edad, se mantiene a la vista */
+html[data-edad] #edad1966:not([open]){display:flex;translate:none;opacity:1;pointer-events:auto;z-index:99999}
+
+.inicio-movil{display:none}
+.fotos66,.origen66{background:#faf8f1;color:#241b18;padding:4vw 5vw 6vw}
+.fotos66 h1,.inicio-movil .alpha-m h1{font:normal clamp(44px,6vw,88px)/1 Georgia;letter-spacing:-.045em;color:inherit;margin:0 0 4vw}
+.fotos66>div,.origen66{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5vw}
+.fotos66>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fotos66 figure,.origen66 figure{margin:0;overflow:hidden}
+.fotos66 figure{aspect-ratio:2/3}
+.fotos66 img,.origen66 img{width:100%;height:100%;object-fit:cover;display:block}
+.origen66 img{height:auto;aspect-ratio:3/2}
+.origen66 figcaption{font:italic 23px Georgia;margin:14px 0 24px}
+@media(max-width:820px){
+.homepage main#page{padding-top:var(--alto,84px)}
+.homepage main#page>:not(.inicio-movil){display:none!important}
+.inicio-movil{display:block;background:#100f0e;color:#f9f1df}
+.portada{position:relative;isolation:isolate;overflow:hidden}
+.portada img{display:block;width:100%;height:clamp(260px,92vw,62svh);object-fit:cover;object-position:center}
+.portada a{position:absolute;bottom:20px;left:6%;right:6%;display:flex;justify-content:space-between;padding:15px 18px;background:#fff7e9;color:#171311;font:600 15px/1.4 Poppins,Arial}
+.alpha-m{padding:48px 7vw;text-align:center}
+.alpha-m small{font:12px Arial;letter-spacing:.2em;color:#d8bb83}
+.inicio-movil .alpha-m h1{font-size:clamp(38px,11vw,68px);margin:18px 0 25px;text-transform:none}
+.alpha-m img{width:100%;height:clamp(275px,82vw,410px);object-fit:contain}
+.alpha-m p{font:16px/1.65 Poppins,Arial;color:#eee2d1;max-width:460px;margin:24px auto}
+.alpha-m a{color:#edcf96;border-bottom:1px solid;padding:6px}
+.fotos66>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fotos66,.origen66{padding:32px 5vw}
+.origen66{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+main .visible-local{animation:entrada66 .52s cubic-bezier(.2,.75,.2,1) backwards}
+@keyframes entrada66{from{opacity:.35;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+html:not([data-edad]) .portada img,html:not([data-edad]) .homepage main .page-section:first-child .section-background img{animation:revelar66 .85s ease-out}
+@keyframes revelar66{from{scale:1.035}to{scale:1}}
+.portada a span,.header-nav-list a,.fotos66 img{transition:transform .35s ease}
+.portada a:active span{transform:translateX(6px)}
+@media(hover:hover){.header-nav-list a:hover{transform:translateY(-2px)}.fotos66 img:hover{transform:scale(1.035)}}
+}
+.inicio-movil .alpha-m img{object-fit:cover;object-position:50% 50%;height:auto;max-height:560px}
+
+/* Rosé y Alpha son diseños horizontales: se muestran completos, en su propia fila */
+.fotos66>div{grid-template-columns:repeat(6,minmax(0,1fr))}
+.fotos66 figure:has(img[src$="-rose.jpg"],img[src$="-alpha.jpg"]){grid-column:span 3;order:1;aspect-ratio:2404/1496}
+@media(max-width:820px){
+.fotos66>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fotos66 figure:has(img[src$="-rose.jpg"],img[src$="-alpha.jpg"]){grid-column:1/-1}
+main p[style*="text-align:justify"]{text-align:left!important}
+}

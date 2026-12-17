@@ -33,10 +33,22 @@
  document.body.append(box)
  const form=box.querySelector('form'), fields=[...form.querySelectorAll('input[type=text]')], msg=box.querySelector('[role=alert]')
  box.oncancel=e=>e.preventDefault()
+ function accept(){
+  try{sessionStorage.setItem(key,'ok')}catch{}
+  if(form.querySelector('[type=checkbox]').checked)try{localStorage.setItem(key,'ok')}catch{}
+  form.reset()
+  box.close()
+  root.removeAttribute('data-edad')
+ }
  fields.forEach((input,i)=>input.oninput=()=>{
   msg.textContent=''
   input.value=input.value.replace(/[^0-9]/g,'')
   if(i<2&&input.value.length===2)fields[i+1].focus()
+  // Con el año completo, si la fecha es válida y tiene 18 años cumplidos, entra sin pulsar Entrar.
+  if(i===2&&input.value.length===4){
+   const [d,m,y]=fields.map(x=>Number(x.value))
+   if(!check(d,m,y,new Date()))accept()
+  }
  })
  function show(){
   if(saved()){root.removeAttribute('data-edad');return}
@@ -48,11 +60,7 @@
   const [d,m,y]=fields.map(x=>Number(x.value))
   msg.textContent=check(d,m,y,new Date())
   if(msg.textContent)return
-  try{sessionStorage.setItem(key,'ok')}catch{}
-  if(form.querySelector('[type=checkbox]').checked)try{localStorage.setItem(key,'ok')}catch{}
-  form.reset()
-  box.close()
-  root.removeAttribute('data-edad')
+  accept()
  }
  show()
  window.addEventListener('pageshow',show)
